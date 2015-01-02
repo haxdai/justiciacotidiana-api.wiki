@@ -139,6 +139,7 @@ El cuerpo de la respuesta será un JSON con el ID del recurso creado, conforme a
 
 ````json
 {
+    "result":"OK",
     "_id":"54a5a8a7e4b0cb0bb7d90769"
 }
 ````
@@ -178,7 +179,7 @@ Date: Fri, 02 Jan 2015 20:13:38 GMT
 Actualiza un recurso existente en el servidor. Para la ejecución de este método, la petición deberá contener un encabezado **Content-Type** con valor **application/json**. El cuerpo de la petición deberá ser un JSON con la nueva información del elemento. Por ejemplo, para actualizar un nuevo testimonio en el servidor:
 
 ````bash
-curl -i -X PUT -H "Content-Type:application/json" -d '{"name": "","email": "mail@gmary": "Justicia para familias","explanation": "Tengo un problema legal2","entidadFederativa": "19","gender": "Hombre","age": "18-21","grade": "Maestro"}' http://localhost:8080/api/v1/testimonios/54a5a8a7e4b0cb0bb7d90769
+curl -i -X PUT -H "Content-Type:application/json" -d '{"name": "","email": "mail@gmary": "Justicia para familias","explanation": "Tengo un problema legal2","entidadFederativa": "19","gender": "Hombre","age": "18-21","grade": "Maestro"}' http://localhost/api/v1/testimonios/54a5a8a7e4b0cb0bb7d90769
 ````
 
 ####Respuesta satisfactoria
@@ -232,6 +233,36 @@ Date: Fri, 02 Jan 2015 20:13:38 GMT
 ````
 
 En caso de que el recurso a actualizar no exista, el servidor devolverá en el encabezado de la respuesta el código de estatus 404 (Not found).
+
+````bash
+HTTP/1.1 404 Not Found
+Server: Apache-Coyote/1.1
+Content-Type: text/html;charset=utf-8
+Content-Language: en
+Content-Length: 1010
+Date: Fri, 02 Jan 2015 16:38:06 GMT
+````
+
+###Método DELETE
+Elimina un recurso en el servidor, para ello deberá agregar el ID del elemento en la petición. Por ejemplo, para eliminar un testimonio:
+
+````bash
+curl -i -X DELETE http://localhost/api/v1/testimonios/54a5a8a7e4b0cb0bb7d90769
+````
+
+####Respuesta satisfactoria
+La respuesta de la petición llevará en el encabezado el estatus 200 (OK):
+
+````bash
+HTTP/1.1 200 OK
+Server: Apache-Coyote/1.1
+Content-Type: application/json
+Content-Length: 15
+Date: Fri, 02 Jan 2015 21:26:16 GMT
+````
+
+####Respuesta errónea
+En caso de que el recurso a eliminar no exista, el servidor devolverá en el encabezado de la respuesta el código de estatus 404 (Not found).
 
 ````bash
 HTTP/1.1 404 Not Found
