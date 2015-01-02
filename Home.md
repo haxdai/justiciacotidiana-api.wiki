@@ -1,4 +1,4 @@
-La aplicación justiciacotidiana implementa un API REST para el consumo, por parte de aplicaciones móviles, de los datos del portal de Justicia Cotidiana.
+La aplicación justiciacotidiana implementa un API REST para el consumo, por parte de otras aplicaciones, de los datos del portal de Justicia Cotidiana.
 
 Esta API acepta y devuelve contenido JSON (application/json) y hace uso de los métodos HTTP GET, POST, PUT y DELETE de la siguiente manera:
 
@@ -9,11 +9,21 @@ Obtiene la representación JSON de un recurso o un conjunto de recursos.
 Para obtener, por ejemplo, la lista de testimonios:
 
 ````bash
-curl http://localhost/api/v1/testimonios
+curl -i http://localhost/api/v1/testimonios
 ````
 
 #####Respuesta satisfactoria
-La respuesta de la petición contendrá en el encabezado el estatus 200 (OK) y el cuerpo de la respuesta será un JSON con la lista de recursos encontrados, conforme al siguiente formato:
+La respuesta de la petición llevará en el encabezado el estatus 200 (OK): 
+
+````bash
+HTTP/1.1 200 OK
+Server: Apache-Coyote/1.1
+Content-Type: application/json
+Content-Length: 281
+Date: Fri, 02 Jan 2015 16:30:55 GMT
+````
+
+El cuerpo de la respuesta será un JSON con la lista de recursos encontrados, conforme al siguiente formato:
 
 ````json
 {
@@ -38,16 +48,36 @@ La respuesta de la petición contendrá en el encabezado el estatus 200 (OK) y e
 El formato usado para fechas es el estándar ISO8601.
 
 #####Respuesta errónea
-El método GET es el único permitido para la raíz de los recursos, por lo que cualquier intento de ejecución de otro método HTTP devolverá en el encabezado de la respuesta el código de estatus 405 (Método no permitido).
+Los métodos GET y POST son los únicos permitidos para la raíz de los recursos, por lo que cualquier intento de ejecución de otro método HTTP devolverá en el encabezado de la respuesta el código de estatus 405 (Método no permitido):
+
+````bash
+HTTP/1.1 405 Method Not Allowed
+Server: Apache-Coyote/1.1
+Allow: POST,GET,OPTIONS
+Content-Type: text/html;charset=utf-8
+Content-Language: en
+Content-Length: 1056
+Date: Fri, 02 Jan 2015 16:33:56 GMT
+````
 
 ####Obtener un recurso específico
 Para obtener un recurso específico, deberá agregar el ID del mismo a la petición:
 ````bash
-curl http://localhost/api/v1/testimonios/54a5a8a7e4b0cb0bb7d90769
+curl -i http://localhost/api/v1/testimonios/54a5a8a7e4b0cb0bb7d90769
 ````
 
 #####Respuesta satisfactoria
-La respuesta de la petición contendrá en el encabezado el estatus 200 (OK) y el cuerpo de la respuesta será un JSON con la información del recurso encontrado, conforme al siguiente formato:
+La respuesta de la petición llevará en el encabezado el estatus 200 (OK): 
+
+````bash
+HTTP/1.1 200 OK
+Server: Apache-Coyote/1.1
+Content-Type: application/json
+Content-Length: 281
+Date: Fri, 02 Jan 2015 16:30:55 GMT
+````
+
+El cuerpo de la respuesta será un JSON con la información del recurso encontrado, conforme al siguiente formato:
 ````json
 {
     "_id": "54a5a8a7e4b0cb0bb7d90769",
@@ -63,4 +93,86 @@ La respuesta de la petición contendrá en el encabezado el estatus 200 (OK) y e
 }
 ````
 #####Respuesta errónea
-En caso de que el recurso solicitado no exista, el servidor devolverá en el encabezado de la respuesta el código de estatus 404 (Not found). Por otro lado, si existe algún problema interno al generar la respuesta, el servidor devolverá en el encabezado el código de estatus 500 (Error interno del servidor). 
+En caso de que el recurso solicitado no exista, el servidor devolverá en el encabezado de la respuesta el código de estatus 404 (Not found).
+
+````bash
+HTTP/1.1 404 Not Found
+Server: Apache-Coyote/1.1
+Content-Type: text/html;charset=utf-8
+Content-Language: en
+Content-Length: 1010
+Date: Fri, 02 Jan 2015 16:38:06 GMT
+````
+
+Por otro lado, los métodos aceptados para las peticiones hacia la URI de un elemento son GET, PUT y DELETE, por lo que cualquier intento de ejecución de otro método HTTP devolverá en el encabezado de la respuesta el código de estatus 405 (Método no permitido):
+
+````bash
+HTTP/1.1 405 Method Not Allowed
+Server: Apache-Coyote/1.1
+Allow: DELETE,GET,OPTIONS,PUT
+Content-Type: text/html;charset=utf-8
+Content-Language: en
+Content-Length: 1056
+Date: Fri, 02 Jan 2015 16:33:56 GMT
+````
+
+###Método POST
+Crea un nuevo recurso en el servidor. Para la ejecución de este método, la petición deberá contener un encabezado **Content-Type** con valor **application/json**. El cuerpo de la petición deberá ser un JSON con la información del elemento a crear. Por ejemplo, para crear un nuevo testimonio en el servidor:
+
+````bash
+curl -i -H "Content-Type: application/json" -d '{"name": "","email": "mail@gmail.com","category": "Justicia para familias","explanation": "Tengo un problema legal","entidadFederativa": "19","gender": "Hombre","age": "18-21","grade": "Maestro"
+}' http://localhost/api/v1/testimonios
+````
+
+####Respuesta satisfactoria
+La respuesta de la petición llevará en el encabezado el estatus 201 (Creado):
+
+````bash
+HTTP/1.1 201 Created
+Server: Apache-Coyote/1.1
+Content-Type: application/json
+Content-Length: 15
+Date: Fri, 02 Jan 2015 16:56:10 GMT
+````
+
+El cuerpo de la respuesta será un JSON con el ID del recurso creado, conforme al siguiente formato:
+
+````json
+{
+    "_id":"54a5a8a7e4b0cb0bb7d90769"
+}
+````
+
+####Respuesta errónea
+En caso de que el JSON enviado no se encuentre correctamente formateado, la respuesta de la petición llevarà en el encabezado el código de error 400 (Petición incorrecta):
+
+````bash
+HTTP/1.1 400 Bad Request
+Server: Apache-Coyote/1.1
+Content-Type: application/json
+Content-Length: 50
+Date: Fri, 02 Jan 2015 20:08:34 GMT
+Connection: close
+````
+
+El cuerpo de la respuesta será un JSON conforme al siguiente formato:
+
+````json
+{
+    "message": "Unparseable content",
+    "status": "ERROR"
+}
+````
+
+Por otro lado, si la petición no cuenta con el **content-type** adecuado, la respuesta llevará en el encabezado el código de error 415 (Tipo de medio no soportado):
+
+````bash
+HTTP/1.1 415 Unsupported Media Type
+Server: Apache-Coyote/1.1
+Content-Type: text/html;charset=utf-8
+Content-Length: 1117
+Date: Fri, 02 Jan 2015 20:13:38 GMT
+````
+
+###Método PUT
+Actualiza un recurso existente en el servidor. Para la ejecución de este método el encabezado de la petición deberá contener un **content-type** con valor **application/json**. El cuerpo de la petición deberá ser un JSON con la nueva información del elemento. Por ejemplo, para crear un nuevo testimonio en el servidor:
