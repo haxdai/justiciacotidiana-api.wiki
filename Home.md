@@ -120,7 +120,7 @@ Date: Fri, 02 Jan 2015 16:33:56 GMT
 Crea un nuevo recurso en el servidor. Para la ejecución de este método, la petición deberá contener un encabezado **Content-Type** con valor **application/json**. El cuerpo de la petición deberá ser un JSON con la información del elemento a crear. Por ejemplo, para crear un nuevo testimonio en el servidor:
 
 ````bash
-curl -i -H "Content-Type: application/json" -d '{"name": "","email": "mail@gmail.com","category": "Justicia para familias","explanation": "Tengo un problema legal","entidadFederativa": "19","gender": "Hombre","age": "18-21","grade": "Maestro"
+curl -i -X POST -H "Content-Type: application/json" -d '{"name": "","email": "mail@gmail.com","category": "Justicia para familias","explanation": "Tengo un problema legal","entidadFederativa": "19","gender": "Hombre","age": "18-21","grade": "Maestro"
 }' http://localhost/api/v1/testimonios
 ````
 
@@ -144,7 +144,7 @@ El cuerpo de la respuesta será un JSON con el ID del recurso creado, conforme a
 ````
 
 ####Respuesta errónea
-En caso de que el JSON enviado no se encuentre correctamente formateado, la respuesta de la petición llevarà en el encabezado el código de error 400 (Petición incorrecta):
+En caso de que el JSON enviado no se encuentre correctamente formateado, la respuesta de la petición llevará en el encabezado el código de error 400 (Petición incorrecta):
 
 ````bash
 HTTP/1.1 400 Bad Request
@@ -164,7 +164,7 @@ El cuerpo de la respuesta será un JSON conforme al siguiente formato:
 }
 ````
 
-Por otro lado, si la petición no cuenta con el **content-type** adecuado, la respuesta llevará en el encabezado el código de error 415 (Tipo de medio no soportado):
+Por otro lado, si la petición no cuenta con el encabezado **Content-Type** adecuado, la respuesta llevará en el encabezado el código de error 415 (Tipo de medio no soportado):
 
 ````bash
 HTTP/1.1 415 Unsupported Media Type
@@ -175,4 +175,69 @@ Date: Fri, 02 Jan 2015 20:13:38 GMT
 ````
 
 ###Método PUT
-Actualiza un recurso existente en el servidor. Para la ejecución de este método el encabezado de la petición deberá contener un **content-type** con valor **application/json**. El cuerpo de la petición deberá ser un JSON con la nueva información del elemento. Por ejemplo, para crear un nuevo testimonio en el servidor:
+Actualiza un recurso existente en el servidor. Para la ejecución de este método, la petición deberá contener un encabezado **Content-Type** con valor **application/json**. El cuerpo de la petición deberá ser un JSON con la nueva información del elemento. Por ejemplo, para actualizar un nuevo testimonio en el servidor:
+
+````bash
+curl -i -X PUT -H "Content-Type:application/json" -d '{"name": "","email": "mail@gmary": "Justicia para familias","explanation": "Tengo un problema legal2","entidadFederativa": "19","gender": "Hombre","age": "18-21","grade": "Maestro"}' http://localhost:8080/api/v1/testimonios/54a5a8a7e4b0cb0bb7d90769
+````
+
+####Respuesta satisfactoria
+La respuesta de la petición llevará en el encabezado el estatus 200 (OK):
+
+````bash
+HTTP/1.1 200 OK
+Server: Apache-Coyote/1.1
+Content-Type: application/json
+Content-Length: 15
+Date: Fri, 02 Jan 2015 21:26:16 GMT
+````
+
+El cuerpo de la respuesta será un JSON conforme al siguiente formato:
+
+````json
+{
+    "result":"OK"
+}
+````
+
+####Respuesta errónea
+En caso de que el JSON enviado no se encuentre correctamente formateado, la respuesta de la petición llevará en el encabezado el código de error 400 (Petición incorrecta):
+
+````bash
+HTTP/1.1 400 Bad Request
+Server: Apache-Coyote/1.1
+Content-Type: application/json
+Content-Length: 50
+Date: Fri, 02 Jan 2015 20:08:34 GMT
+Connection: close
+````
+
+El cuerpo de la respuesta será un JSON conforme al siguiente formato:
+
+````json
+{
+    "message": "Unparseable content",
+    "status": "ERROR"
+}
+````
+
+Por otro lado, si la petición no cuenta con el encabezado **Content-Type** adecuado, la respuesta llevará en el encabezado el código de error 415 (Tipo de medio no soportado):
+
+````bash
+HTTP/1.1 415 Unsupported Media Type
+Server: Apache-Coyote/1.1
+Content-Type: text/html;charset=utf-8
+Content-Length: 1117
+Date: Fri, 02 Jan 2015 20:13:38 GMT
+````
+
+En caso de que el recurso a actualizar no exista, el servidor devolverá en el encabezado de la respuesta el código de estatus 404 (Not found).
+
+````bash
+HTTP/1.1 404 Not Found
+Server: Apache-Coyote/1.1
+Content-Type: text/html;charset=utf-8
+Content-Language: en
+Content-Length: 1010
+Date: Fri, 02 Jan 2015 16:38:06 GMT
+````
