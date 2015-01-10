@@ -126,6 +126,12 @@ Para crear un nuevo voto en el servidor:
 curl -i -X POST -H "Content-Type: application/json" -d '{"proposalId":"54af05d31e6cb63c63fb4ff7", "fcbookid":"441952202605485","value":"contra"}' http://localhost/api/v1/votos
 ````
 
+Para comentar una propuesta en el servidor:
+
+````bash
+curl -i -X POST -H "Content-Type: application/json" -d '{"parent":"","proposalId":"54af05d31e6cb63c63fb4ff7","from"{"fcbookid":"441952202605485","name":"Leonardo Sánchez"},"message":"Buena propuesta!"}' http://localhost/api/v1/comentarios
+````
+
 ####Respuesta satisfactoria
 La respuesta de la petición llevará en el encabezado el estatus 201 (Creado):
 
